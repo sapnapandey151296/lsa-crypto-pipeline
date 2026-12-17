@@ -120,7 +120,16 @@ def validate(df: pd.DataFrame) -> pd.DataFrame:
     if (df["volume_24h_usd"] < 0).any():
         log.warning("Negative volumes found")
 
-    # TODO (Week 2 Day 3): add at least two more checks of your own here.
+    # Check for duplicate market_cap_rank within one snapshot
+    valid_market_cap_ranks = df.dropna(subset=["market_cap_rank"])
+    if valid_market_cap_ranks.duplicated(subset=["extracted_at", "market_cap_rank"]).any():
+        errors.append("Found duplicate market_cap_rank within a snapshot")
+
+    # Check if last_updated is more than 1 hour before extracted_at
+    lag = df["extracted_at"] - df["last_updated"]
+    stale = df[lag > pd.Timedelta(hours=1)]
+    if not stale.empty:
+        log.warning("Stale records (>1h behind extracted_at): %s rows", len(stale))
 
     if errors:
         raise ValidationError("; ".join(errors))
