@@ -14,7 +14,7 @@ import streamlit as st
 
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "crypto.db"
 
-st.set_page_config(page_title="LSA Crypto Market Pipeline", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Cryptocurrency Market Analytics Dashboard", page_icon="📈", layout="wide")
 
 
 # ---------------------------------------------------------------- data loading
