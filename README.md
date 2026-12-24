@@ -138,7 +138,7 @@ Based on the baseline report (`2026-12-07` to `2026-12-20`, 56 snapshots; live d
 
 * **High Market Cap Concentration:** Bitcoin (**53.19%**, \$940.41B) and Ethereum (**10.67%**, \$188.66B) together hold **63.86%** of the top-100 market value, heavily anchoring overall market cap movements (~\$1.76T–\$1.84T).
 * **Wide Mid-Cap Return Dispersion:** While large-cap leaders moved modestly over the baseline window (BTC **-1.89%**, ETH **+5.87%**), mid-cap tokens recorded sharp swings—led by **Ethena (`ENA`, +41.31%)** and **Morpho (`MORPHO`, +37.30%)** on the upside versus **o1 Exchange (`O`, -41.24%)** and **KuCoin Shares (`KCS`, -37.68%)** on the downside.
-* **Volatility, Turnover & Data Quality Checks:** **Starknet (`STRK`)** recorded both the highest average intraday range (**32.92%**) and highest daily turnover (**0.9497** `volume_to_mcap`), while monitoring **USDT** and **USDC** spreads (~\$0.9995–\$0.9999 in USD runs) proved effective for catching an early non-USD currency test spike (~\$0.768).
+* **Volatility, Turnover & Data Quality Checks:** **Starknet (`STRK`)** recorded both the highest average intraday range (**32.92%**) and highest daily turnover (**0.9497** `volume_to_mcap`), while monitoring **USDT** and **USDC** spreads (around \$0.9995–\$0.9999 in USD runs) proved effective for catching an early non-USD currency test spike (around \$0.768).
 
 ---
 
@@ -155,4 +155,4 @@ Based on the baseline report (`2026-12-07` to `2026-12-20`, 56 snapshots; live d
 
 * Built by **Sapna Pandey** ([GitHub](https://github.com/sapnapandey151296))
 * Market data provided by the [CoinGecko API](https://www.coingecko.com/en/api)
-* Inspired by `clamytoe/de_capstone`
+* Inspired by [clamytoe/de_capstone](https://github.com/clamytoe/de_capstone)
