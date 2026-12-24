@@ -195,7 +195,9 @@ with tab_detail:
 
     # UX POLISH: Large numbers formatted with human() ($1.23T, $45.6B)
     m1, m2, m3, m4 = st.columns(4)
-    m1.metric("Price (USD)", f"${coin_latest['price_usd']:,.4f}")
+    price_val = coin_latest["price_usd"]
+    formatted_price = f"${human(price_val)}" if price_val >= 1 else f"${price_val:,.4f}"
+    m1.metric("Price (USD)", formatted_price)
     m2.metric("Market cap (USD)", f"${human(coin_latest['market_cap_usd'])}")
     m3.metric("Market cap rank", f"#{int(coin_latest['market_cap_rank'])}")
     pct_24 = coin_latest["pct_change_24h"]
