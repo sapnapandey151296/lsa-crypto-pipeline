@@ -69,6 +69,7 @@ filtered = df[mask]
 st.sidebar.markdown("---")
 st.sidebar.caption("Built by Sapna Pandey · [GitHub repo](https://github.com/sapnapandey151296/lsa-crypto-pipeline/)")
 
+# ---------------------------------------------------------------- header + KPIs
 # ENHANCEMENT 1: Data freshness indicator (turns red if older than 6 hours)
 st.title("📈 Cryptocurrency Market Analytics Dashboard")
 hours_old = (pd.Timestamp.now(tz="UTC") - latest_ts).total_seconds() / 3600
@@ -93,6 +94,7 @@ k2.metric("24h volume", f"${human(latest['volume_24h_usd'].sum())}")
 k3.metric("BTC dominance", f"{btc_dom:.1f}%")
 k4.metric("Snapshots collected", f"{df['extracted_at'].nunique():,}")
 
+# ---------------------------------------------------------------- header + KPIs
 # ENHANCEMENTS 2–5: Add Insights, Coin detail, Rank movers, and Correlation tabs
 tab_overview, tab_trends, tab_movers, tab_vol, tab_data, tab_detail, tab_ranks, tab_corr, tab_insights = st.tabs(
     ["Market overview", "Price trends", "Movers", "Volatility", "Data", "Coin detail", "Rank movers", "Correlations", "Insights"]
@@ -278,4 +280,3 @@ with tab_insights:
     else:
         st.info("reports/insights.md not found. Add your insights report to display it here.")
 
-# TODO (Week 3, Day 4): add at least three enhancements from the README.
